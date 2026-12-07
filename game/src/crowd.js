@@ -29,7 +29,7 @@ function head(rng, x, y, scale, colour) {
       }
     }
   }
-  return { x, y, r: (1.9 + rng.next() * 0.9) * scale, colour: coat, phase: rng.next() * Math.PI * 2 };
+  return { x, y, r: (3.3 + rng.next() * 1.2) * scale, colour: coat, phase: rng.next() * Math.PI * 2 };
 }
 
 /** The block of away fans in one corner and home fans in the other: where the noise comes from. */
@@ -37,7 +37,7 @@ function blockColour(rng, x) {
   const home = x < 300;
   const away = x > 980;
   if (home || away) {
-    if (rng.next() < 0.42) return home ? '#b4652f' : '#1b6f72';
+    if (rng.next() < 0.5) return home ? '#c27a42' : '#25858a';
   }
   return undefined;
 }
@@ -52,7 +52,7 @@ export function buildCrowd(rng) {
     { y: 88, scale: 1.04 },
   ];
   for (const row of rows) {
-    for (let x = 10; x < VIEW.width - 8; x += 5.1 + rng.next() * 1.2) {
+    for (let x = 8; x < VIEW.width - 6; x += 6.4 + rng.next() * 1.4) {
       heads.push(head(rng, x, row.y + rng.next() * 2, row.scale, blockColour(rng, x)));
     }
   }

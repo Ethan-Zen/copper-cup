@@ -65,7 +65,7 @@ export const PLAYER = {
 };
 
 export const BALL = {
-  radius: 11,
+  radius: 12,
   gravity: 900,
   /** Share of the ball's speed kept each second on the turf, and in the air. */
   roll: 0.16,
@@ -111,8 +111,8 @@ export const TEAMS = [
     short: 'CKR',
     tag: 'Copper Kings',
     attack: 1,
-    kit: { shirt: '#c9723a', shirtDark: '#8e4a20', trim: '#f4e6d2', shorts: '#2b211c', number: '#fbeedd', skin: '#c9a07c' },
-    keeper: { shirt: '#f2c744', shirtDark: '#b8912c', trim: '#2b211c', shorts: '#2b211c', number: '#2b211c', skin: '#c9a07c' },
+    kit: { shirt: '#c9723a', shirtDark: '#8e4a20', trim: '#f4e6d2', shorts: '#2b211c', number: '#fbeedd', skin: '#edcea6' },
+    keeper: { shirt: '#f2c744', shirtDark: '#b8912c', trim: '#2b211c', shorts: '#2b211c', number: '#2b211c', skin: '#edcea6' },
     badge: { field: '#c9723a', ink: '#2b211c', mark: 'C' },
   },
   {
@@ -120,8 +120,8 @@ export const TEAMS = [
     short: 'RWA',
     tag: 'River Wanderers',
     attack: -1,
-    kit: { shirt: '#1f7d80', shirtDark: '#125456', trim: '#e9f4f4', shorts: '#123', number: '#eaf6f6', skin: '#a8795a' },
-    keeper: { shirt: '#e2574c', shirtDark: '#a1362e', trim: '#1b1f22', shorts: '#123', number: '#fff0ee', skin: '#a8795a' },
+    kit: { shirt: '#1f7d80', shirtDark: '#125456', trim: '#e9f4f4', shorts: '#123', number: '#eaf6f6', skin: '#d9ae82' },
+    keeper: { shirt: '#e2574c', shirtDark: '#a1362e', trim: '#1b1f22', shorts: '#123', number: '#fff0ee', skin: '#d9ae82' },
     badge: { field: '#1f7d80', ink: '#eaf6f6', mark: 'R' },
   },
 ];

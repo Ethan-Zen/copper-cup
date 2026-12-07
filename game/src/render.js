@@ -30,13 +30,18 @@ function drawBall(ctx, ball) {
   ctx.beginPath();
   ctx.arc(0, 0, radius, 0, Math.PI * 2);
   ctx.fill();
-  ctx.fillStyle = '#20262a';
-  for (let i = 0; i < 3; i += 1) {
-    const angle = (i / 3) * Math.PI * 2;
-    ctx.beginPath();
-    ctx.ellipse(Math.cos(angle) * radius * 0.46, Math.sin(angle) * radius * 0.46, radius * 0.3, radius * 0.22, angle, 0, Math.PI * 2);
-    ctx.fill();
+  // One dark pentagon turns with the roll: the seam every eye reads as a football.
+  ctx.fillStyle = 'rgba(34, 40, 38, 0.92)';
+  ctx.beginPath();
+  for (let i = 0; i < 5; i += 1) {
+    const angle = ball.spin + (i / 5) * Math.PI * 2 - Math.PI / 2;
+    const px = Math.cos(angle) * radius * 0.33;
+    const py = Math.sin(angle) * radius * 0.33;
+    if (i === 0) ctx.moveTo(px, py);
+    else ctx.lineTo(px, py);
   }
+  ctx.closePath();
+  ctx.fill();
   ctx.fillStyle = 'rgba(255, 255, 255, 0.9)';
   ctx.beginPath();
   ctx.arc(-radius * 0.3, -radius * 0.34, radius * 0.28, 0, Math.PI * 2);
@@ -175,15 +180,15 @@ function drawPlayer(ctx, player, state) {
   ctx.restore();
 
   // The head: skin in front, hair as a crescent behind it, so the way he looks is legible.
-  const hx = x + Math.cos(facing) * r * 0.24;
-  const hy = y + Math.sin(facing) * r * 0.24 - 0.6;
-  ctx.fillStyle = 'rgba(20, 15, 12, 0.85)';
+  const hx = x + Math.cos(facing) * r * 0.34;
+  const hy = y + Math.sin(facing) * r * 0.34 - 0.8;
+  ctx.fillStyle = 'rgba(24, 17, 13, 0.9)';
   ctx.beginPath();
-  ctx.arc(hx - Math.cos(facing) * r * 0.1, hy - Math.sin(facing) * r * 0.1, r * 0.37, 0, Math.PI * 2);
+  ctx.arc(hx - Math.cos(facing) * r * 0.1, hy - Math.sin(facing) * r * 0.1, r * 0.26, 0, Math.PI * 2);
   ctx.fill();
   ctx.fillStyle = kit.skin;
   ctx.beginPath();
-  ctx.arc(hx + Math.cos(facing) * r * 0.1, hy + Math.sin(facing) * r * 0.1, r * 0.33, 0, Math.PI * 2);
+  ctx.arc(hx + Math.cos(facing) * r * 0.08, hy + Math.sin(facing) * r * 0.08, r * 0.22, 0, Math.PI * 2);
   ctx.fill();
 
   // The player with the ball wears a ring; the one the keys move wears a brighter one.

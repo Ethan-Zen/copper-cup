@@ -7,10 +7,10 @@ import { PITCH, VIEW } from './config.js';
 export function drawTurf(ctx) {
   ctx.fillStyle = '#14502e';
   ctx.fillRect(0, PITCH.top - 2, VIEW.width, PITCH.bottom - PITCH.top + 4);
-  const bands = 8;
+  const bands = 10;
   const bandHeight = (PITCH.bottom - PITCH.top) / bands;
   for (let i = 0; i < bands; i += 1) {
-    ctx.fillStyle = i % 2 === 0 ? '#1c6b3e' : '#207845';
+    ctx.fillStyle = i % 2 === 0 ? '#1a663a' : '#237f49';
     ctx.fillRect(PITCH.left - 2, PITCH.top + i * bandHeight, PITCH.right - PITCH.left + 4, bandHeight + 0.5);
   }
   // The shadow the stands throw onto the near edges of the turf.

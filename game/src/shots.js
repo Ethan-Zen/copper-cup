@@ -21,6 +21,10 @@ function coverScore(state) {
   const above = state.players.filter((p) => p.y < PITCH.cy).length;
   const below = state.players.filter((p) => p.y > PITCH.cy).length;
   if (above >= 3 && below >= 3) score += 2;
+  // A ball in the open reads at a glance; one under three shirts is lost in them.
+  const closest = state.players.reduce((best, p) => Math.min(best, len(p.x - ball.x, p.y - ball.y)), Infinity);
+  if (closest > 44 && closest < 168) score += 2.5;
+  if (ball.trail.length >= 5) score += 1;
   const left = state.players.filter((p) => p.x < PITCH.cx).length;
   const right = state.players.filter((p) => p.x > PITCH.cx).length;
   if (left >= 3 && right >= 3) score += 2;

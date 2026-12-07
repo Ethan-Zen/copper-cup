@@ -294,7 +294,11 @@ export function drawFullTimeCard(ctx, state, time) {
   const panelH = 430;
   const px = (VIEW.width - panelW) / 2;
   const py = (VIEW.height - panelH) / 2;
-  ctx.fillStyle = 'rgba(8, 14, 19, 0.96)';
+  // The card sits clear of the grass: a soft shadow under it and a lighter face on top.
+  ctx.fillStyle = 'rgba(0, 0, 0, 0.5)';
+  roundRect(ctx, px + 4, py + 8, panelW, panelH, 12);
+  ctx.fill();
+  ctx.fillStyle = 'rgba(14, 23, 29, 0.98)';
   roundRect(ctx, px, py, panelW, panelH, 10);
   ctx.fill();
   ctx.strokeStyle = 'rgba(226, 238, 234, 0.16)';
@@ -343,20 +347,20 @@ export function drawFullTimeCard(ctx, state, time) {
   const tableX = px + 80;
   const tableW = panelW - 160;
   rows.forEach((row, i) => {
-    const y = py + 196 + i * 30;
-    ctx.fillStyle = i % 2 === 0 ? 'rgba(255, 255, 255, 0.045)' : 'rgba(255, 255, 255, 0.015)';
-    ctx.fillRect(tableX - 14, y - 13, tableW + 28, 26);
+    const y = py + 202 + i * 33;
+    ctx.fillStyle = i % 2 === 0 ? 'rgba(255, 255, 255, 0.06)' : 'rgba(255, 255, 255, 0.02)';
+    ctx.fillRect(tableX - 14, y - 14, tableW + 28, 28);
     ctx.textAlign = 'right';
     ctx.fillStyle = TEAMS[0].kit.shirt;
-    ctx.font = `700 16px ${FONT_CONDENSED}`;
+    ctx.font = `700 19px ${FONT_CONDENSED}`;
     ctx.fillText(row[1], tableX + 66, y);
     ctx.textAlign = 'center';
-    ctx.fillStyle = 'rgba(226, 236, 232, 0.66)';
-    ctx.font = `600 10px ${FONT}`;
-    spaced(ctx, row[0], tableX + 64 + (tableW - 128) / 2, y, 1.6);
+    ctx.fillStyle = 'rgba(232, 241, 237, 0.82)';
+    ctx.font = `700 11px ${FONT}`;
+    spaced(ctx, row[0], tableX + 64 + (tableW - 128) / 2, y, 2);
     ctx.textAlign = 'left';
     ctx.fillStyle = TEAMS[1].kit.shirt;
-    ctx.font = `700 16px ${FONT_CONDENSED}`;
+    ctx.font = `700 19px ${FONT_CONDENSED}`;
     ctx.fillText(row[2], tableX + tableW - 66, y);
   });
 
