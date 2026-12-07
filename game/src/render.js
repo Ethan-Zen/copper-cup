@@ -4,7 +4,7 @@
 import { BALL, FONT, PALETTE, PITCH, TEAMS, VIEW } from './config.js';
 import { clamp, len } from './math.js';
 import { drawBoards, drawCrowd, drawStands } from './crowd.js';
-import { drawGoals, drawLight, drawMarkings, drawTurf } from './pitch.js';
+import { drawCornerFlags, drawGoals, drawLight, drawMarkings, drawTurf } from './pitch.js';
 import { drawControlHint, drawFullTimeCard, drawGoalBanner, drawHalfTimeCard, drawMeters, drawScoreboard, drawTitleCard } from './hud.js';
 
 /** The ball's shadow on the turf: smaller and harder when it is down, wide and faint when it is up. */
@@ -265,6 +265,7 @@ export function createRenderer(canvas) {
       drawBoards(ctx, time);
       drawTurf(ctx);
       drawMarkings(ctx, time);
+      drawCornerFlags(ctx);
       drawGoals(ctx, state.fx.netRipple);
       drawLight(ctx);
 

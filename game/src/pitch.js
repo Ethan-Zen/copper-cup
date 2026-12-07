@@ -1,7 +1,7 @@
 // The pitch itself: mown turf in bands, the chalk of every area, the two goals with their nets,
 // and the four pools of floodlight that make a night match. Nothing here moves except the net,
 // which is what a goal does to it.
-import { PITCH, VIEW } from './config.js';
+import { PALETTE, PITCH, VIEW } from './config.js';
 
 /** The turf, mown in bands across the pitch, with the darker run-off around it. */
 export function drawTurf(ctx) {
@@ -29,6 +29,34 @@ export function drawTurf(ctx) {
   ctx.strokeStyle = 'rgba(0, 0, 0, 0.35)';
   ctx.lineWidth = 2;
   ctx.strokeRect(PITCH.left - 2, PITCH.top - 2, PITCH.right - PITCH.left + 4, PITCH.bottom - PITCH.top + 4);
+}
+
+/**
+ * The four corner flags: a pole with a pennant flying the club's colours, which is what a real
+ * pitch has at its corners and what tells a still frame it is a match rather than a diagram.
+ */
+export function drawCornerFlags(ctx) {
+  const corners = [
+    { x: PITCH.left, y: PITCH.top, colour: PALETTE.copper },
+    { x: PITCH.right, y: PITCH.top, colour: PALETTE.teal },
+    { x: PITCH.left, y: PITCH.bottom, colour: PALETTE.copper },
+    { x: PITCH.right, y: PITCH.bottom, colour: PALETTE.teal },
+  ];
+  for (const corner of corners) {
+    ctx.strokeStyle = 'rgba(244, 248, 244, 0.9)';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(corner.x, corner.y);
+    ctx.lineTo(corner.x, corner.y - 18);
+    ctx.stroke();
+    ctx.fillStyle = corner.colour;
+    ctx.beginPath();
+    ctx.moveTo(corner.x, corner.y - 18);
+    ctx.lineTo(corner.x + 14, corner.y - 14);
+    ctx.lineTo(corner.x, corner.y - 10);
+    ctx.closePath();
+    ctx.fill();
+  }
 }
 
 /** Every line of the laws: touchlines, goal lines, the circle, both areas and their arcs. */
@@ -195,8 +223,8 @@ export function drawLight(ctx) {
   ];
   for (const pool of pools) {
     const light = ctx.createRadialGradient(pool.x, pool.y, 10, pool.x, pool.y, 420);
-    light.addColorStop(0, 'rgba(226, 246, 210, 0.14)');
-    light.addColorStop(0.55, 'rgba(206, 238, 200, 0.045)');
+    light.addColorStop(0, 'rgba(232, 250, 214, 0.18)');
+    light.addColorStop(0.55, 'rgba(206, 238, 200, 0.06)');
     light.addColorStop(1, 'rgba(180, 220, 190, 0)');
     ctx.fillStyle = light;
     ctx.fillRect(PITCH.left - 4, PITCH.top - 4, PITCH.right - PITCH.left + 8, PITCH.bottom - PITCH.top + 8);

@@ -23,6 +23,11 @@ const seed = Number.isInteger(seedParam) ? seedParam : Math.floor(Math.random() 
 const shot = params.get('shot');
 const demo = params.get('demo') === '1';
 
+// A throw before the first frame would leave a still, silent page: name it in the live region.
+window.addEventListener('error', (event) => {
+  if (status) status.textContent = `stopped: ${event.message}`;
+});
+
 const renderer = createRenderer(canvas);
 // The crowd draws from its own seed, so a staged frame does not move because the stands do.
 renderer.prepare(createRandom(seed ^ 0x5f3a71), buildCrowd);
