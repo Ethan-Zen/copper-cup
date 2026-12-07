@@ -1,0 +1,11 @@
+{
+  "name": "copper-cup",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Copper Cup: a top-down five-a-side soccer game for the browser, built for make.fun's best soccer game bounty.",
+  "scripts": {
+    "shots": "node tools/shoot.mjs",
+    "hand-in": "node main.ts"
+  }
+}
